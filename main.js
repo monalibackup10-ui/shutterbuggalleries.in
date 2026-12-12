@@ -128,6 +128,9 @@
       lbT.textContent = b.getAttribute("data-title");
       lbC.textContent = b.getAttribute("data-label");
       lbCount.textContent = pad(idx + 1) + " / " + pad(list.length);
+      var cta = $(".lb-cta", dlg);
+      if (cta) cta.href = "https://wa.me/" + cta.getAttribute("data-whatsapp") + "?text=" +
+        encodeURIComponent("Hi Sankesh, I saw \u201c" + b.getAttribute("data-title") + "\u201d on your website and I\u2019d like to book a shoot.");
       if (motion) gsap.fromTo(lbImg, { opacity: 0, scale: 0.98 }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" });
     }
     function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -185,14 +188,41 @@
   /* ---------------------------------------------------------
      7. Contact form (prototype only — not connected yet)
      --------------------------------------------------------- */
+  /* The enquiry is sent through WhatsApp (or email) with every detail
+     filled in, so no server is needed. Number and email live on the <form>. */
   var form = $("#enquiry");
   if (form) {
+    var buildMessage = function () {
+      var f = form.elements, v = function (n) { return (f[n] && f[n].value || "").trim(); };
+      var services = $$('input[name="services"]:checked', form).map(function (c) { return c.value; }).join(", ");
+      var lines = [
+        "Hi Sankesh, I'd like to check your availability.",
+        "",
+        "Name: " + v("name") + (v("partner") ? " & " + v("partner") : ""),
+        "Email: " + v("email"),
+        "Phone: " + v("phone"),
+        "Wedding date: " + v("date"),
+        v("venue") ? "Venue & city: " + v("venue") : null,
+        services ? "Interested in: " + services : null,
+        v("source") ? "Heard about you via: " + v("source") : null,
+        v("message") ? "\nAbout our day: " + v("message") : null
+      ];
+      return lines.filter(function (l) { return l !== null; }).join("\n");
+    };
+    var showStatus = function () {
+      var st = $(".form-status", form);
+      st.classList.add("show"); st.setAttribute("tabindex", "-1"); st.focus();
+    };
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var st = $(".form-status", form);
-      st.classList.add("show");
-      st.setAttribute("tabindex", "-1");
-      st.focus();
+      window.open("https://wa.me/" + form.getAttribute("data-whatsapp") + "?text=" + encodeURIComponent(buildMessage()), "_blank", "noopener");
+      showStatus();
+    });
+    var emailBtn = $('[data-send="email"]', form);
+    if (emailBtn) emailBtn.addEventListener("click", function () {
+      if (!form.reportValidity()) return;
+      location.href = "mailto:" + form.getAttribute("data-email") + "?subject=" + encodeURIComponent("Wedding enquiry") + "&body=" + encodeURIComponent(buildMessage());
+      showStatus();
     });
   }
 
@@ -210,13 +240,13 @@
   function runCurtain() {
     var tl = gsap.timeline();
     if (firstVisit) {
-      tl.from(".curtain .mark .l1", { yPercent: 110, duration: 1.1, ease: "expo.out" })
-        .from(".curtain .mark .l2", { opacity: 0, y: 10, duration: 0.8, ease: "power2.out" }, "-=.6")
-        .to(".curtain .bar i", { scaleX: 1, duration: 1.0, ease: "power2.inOut" }, "-=.7")
+      /* the signature logo "writes" itself from left to right */
+      tl.fromTo(".curtain-logo", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: "power2.inOut" })
+        .to(".curtain .bar i", { scaleX: 1, duration: 1.0, ease: "power2.inOut" }, "-=1.1")
         .to(curtain, { yPercent: -100, duration: 1.15, ease: "expo.inOut" }, "+=.1")
         .add(function () { intro.play(); }, "-=.55");
     } else {
-      gsap.set(".curtain .mark, .curtain .bar", { autoAlpha: 0 });
+      gsap.set(".curtain-logo, .curtain .bar", { autoAlpha: 0 });
       tl.to(curtain, { yPercent: -100, duration: 0.95, ease: "expo.inOut", delay: 0.05 })
         .add(function () { intro.play(); }, "-=.5");
     }
@@ -231,7 +261,7 @@
     if (a.pathname === location.pathname && a.hash) return;
     e.preventDefault();
     var href = a.href;
-    gsap.set(".curtain .mark, .curtain .bar", { autoAlpha: 0 });
+    gsap.set(".curtain-logo, .curtain .bar", { autoAlpha: 0 });
     gsap.fromTo(curtain, { yPercent: 100 }, { yPercent: 0, duration: 0.75, ease: "expo.inOut", onComplete: function () { location.href = href; } });
   });
   /* Back/forward cache: make sure the curtain is lifted */
@@ -327,8 +357,8 @@
     });
 
     /* ---- Footer brand word slides in ---- */
-    var fb = $(".footer-brand");
-    if (fb) gsap.from(fb, { xPercent: 8, ease: "none", scrollTrigger: { trigger: fb, start: "top bottom", end: "bottom 80%", scrub: true } });
+    var fl = $(".footer-logo");
+    if (fl) gsap.fromTo(fl, { opacity: 0, y: 40 }, { opacity: 0.9, y: 0, duration: 1.4, ease: "power3.out", scrollTrigger: { trigger: fl, start: "top 95%", once: true } });
 
     /* ---- Horizontal pinned gallery (desktop only) ---- */
     var mm = gsap.matchMedia();

@@ -184,9 +184,11 @@ body[data-hero="dark"] .site-header:not(.is-solid) { color: var(--on-dark); }
 .site-header.is-solid .wrap { height: 4.5rem; }
 .site-header.is-hidden { transform: translateY(-100%); }
 
-.logo { display: flex; flex-direction: column; line-height: 1; }
-.logo .l1 { font: italic 400 1.65rem/1 var(--serif); letter-spacing: -.01em; }
-.logo .l2 { font: 500 .56rem/1 var(--sans); letter-spacing: .5em; text-transform: uppercase; margin-top: .35rem; opacity: .75; }
+/* Logo: one white PNG. On light backgrounds a CSS filter turns it charcoal. */
+.logo { display: block; line-height: 0; }
+.logo img { width: clamp(10.5rem, 14vw, 13.5rem); height: auto; filter: brightness(.14); transition: filter .5s var(--ease), width .5s var(--ease); }
+body[data-hero="dark"] .site-header:not(.is-solid) .logo img, .menu-open .logo img { filter: none; }
+.site-header.is-solid .logo img { width: clamp(9.5rem, 11vw, 11rem); }
 
 .nav { display: flex; align-items: center; gap: clamp(1.5rem, 2.6vw, 2.75rem); }
 .nav a:not(.btn) {
@@ -269,9 +271,7 @@ a:hover > .frame > img, .frame.zoom:hover > img { transform: scale(1.04); }
   display: none; align-items: center; justify-content: center; pointer-events: none;
 }
 .motion .curtain { display: flex; }
-.curtain .mark { text-align: center; overflow: hidden; }
-.curtain .mark .l1 { display: block; font: italic 300 clamp(2.4rem, 6vw, 4.5rem)/1 var(--serif); }
-.curtain .mark .l2 { display: block; font: 500 .62rem/1 var(--sans); letter-spacing: .6em; text-transform: uppercase; color: var(--gold-on-dark); margin-top: 1rem; }
+.curtain-logo { width: min(30rem, 78vw); height: auto; }
 .curtain .bar { position: absolute; left: 50%; bottom: 18%; width: 8rem; height: 1px; background: var(--line-dark); transform: translateX(-50%); overflow: hidden; }
 .curtain .bar i { position: absolute; inset: 0; background: var(--gold-on-dark); transform: scaleX(0); transform-origin: left; }
 
@@ -560,6 +560,9 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .form-note { grid-column: 1 / -1; font-size: .85rem; color: var(--muted); margin: 0; }
 .form-status { grid-column: 1 / -1; padding: 1.25rem 1.5rem; border: 1px solid var(--gold); background: var(--paper); display: none; }
 .form-status.show { display: block; }
+.form-actions { flex-direction: row; flex-wrap: wrap; gap: 1rem; }
+.footer-col li { overflow-wrap: anywhere; }
+.menu .menu-foot a { color: var(--on-dark-muted); }
 
 /* ---------- CTA band ---------- */
 .cta { position: relative; overflow: hidden; color: var(--on-dark); background: var(--charcoal); text-align: center; }
@@ -576,10 +579,10 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .footer-top h2 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); margin-bottom: 2rem; max-width: 10ch; }
 .footer-col h3 { font: 500 .68rem/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--gold-on-dark); margin: .6rem 0 1.5rem; }
 .footer-col ul { list-style: none; margin: 0; padding: 0; }
-.footer-col li { margin-bottom: .75rem; }
+.footer-col li { margin-bottom: .75rem; color: var(--on-dark-muted); }
 .footer-col a { color: var(--on-dark-muted); transition: color .3s; }
 .footer-col a:hover { color: var(--on-dark); }
-.footer-brand { font: italic 300 clamp(4rem, 17vw, 17rem)/.8 var(--serif); letter-spacing: -.04em; color: var(--charcoal-2); -webkit-text-stroke: 1px var(--line-dark); white-space: nowrap; overflow: hidden; margin: 0 0 2rem; user-select: none; }
+.footer-logo { display: block; width: min(34rem, 88%); height: auto; margin: 0 auto clamp(2.5rem, 5vw, 4rem); opacity: .9; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 2rem; border-top: 1px solid var(--line-dark); color: var(--on-dark-muted); font-size: .82rem; letter-spacing: .06em; }
 .to-top { background: none; border: 0; cursor: pointer; color: var(--on-dark-muted); font: 500 .7rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; }
 .to-top:hover { color: var(--on-dark); }
