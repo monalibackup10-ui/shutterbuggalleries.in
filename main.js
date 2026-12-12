@@ -123,7 +123,9 @@
     }
     function render() {
       var b = list[idx], img = $("img", b);
-      lbImg.src = img.currentSrc || img.src;
+      // full-size photo in the viewer; the browser picks the 1000px copy on phones
+      if (img.srcset) { lbImg.srcset = img.srcset; lbImg.sizes = "100vw"; }
+      lbImg.src = img.getAttribute("src");
       lbImg.alt = img.alt;
       lbT.textContent = b.getAttribute("data-title");
       lbC.textContent = b.getAttribute("data-label");
