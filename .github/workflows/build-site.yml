@@ -29,7 +29,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow
+      - run: pip install pillow pyyaml markdown
       - run: python build/build.py
       - name: Save the rebuilt pages
         run: |

@@ -1,12 +1,13 @@
 """Builds the Shutterbug Galleries pages from the content/ folder.
 
-The owner edits photos, testimonials and contact details at /admin
+The owner edits photos, journal posts, testimonials and contact details at /admin
 (Sveltia CMS). Each save changes a file in content/, and a GitHub Action
 runs this script, which:
   1. prepares every photo: a 2000px and a 1000px JPEG next to the upload
-  2. writes the seven HTML pages in the site root
+  2. writes the HTML pages in the site root (one page per journal post)
 
-Run it yourself with:  python3 build/build.py   (needs: pip install pillow)
+Run it yourself with:  python3 build/build.py
+(needs: pip install pillow pyyaml markdown)
 """
 import os, json, html as _html
 
@@ -245,20 +246,82 @@ def cta(key="royal",eyebrow="Planning a wedding?", title="Let’s talk about <em
     </div>
   </section>'''
 
-POSTS = [
-  dict(k="shy", cat="Guide", read="6 min read", t="Planning your wedding day around the light",
-       x="Why the most beautiful portraits happen in the hour before sunset, and how to build your timeline around it."),
-  dict(k="handsup", cat="Haldi", read="4 min read", t="A haldi full of colour",
-       x="Turmeric, marigolds and a lot of laughter: how to plan a haldi that photographs as joyfully as it feels."),
-  dict(k="shore", cat="Pre-wedding", read="4 min read", t="What to wear for your pre-wedding shoot",
-       x="Colours, fabrics and a few simple rules that photograph beautifully outdoors."),
-  dict(k="king", cat="Baarat", read="5 min read", t="The baarat: arriving in style",
-       x="Open jeeps, dancing friends and a groom with his arms in the air. Notes from the loudest walk of the wedding."),
-]
+# ---------------------------------------------------------------------------
+# Journal posts: one Markdown file each in content/journal/
+# ---------------------------------------------------------------------------
+import re, datetime, yaml, markdown as _md
+
+def register(path, alt=""):
+    """Prepare any image (cover or picture inside a post) and return its key in P."""
+    path = str(path or "").strip().lstrip("/")
+    if not path:
+        return None
+    r = prepare(path)
+    if not r:
+        print("missing image, skipped:", path); return None
+    for k, v in dict.items(P):
+        if v["src"] == r[0]:
+            return k
+    key = "img:" + r[0]
+    dict.__setitem__(P, key, dict(src=r[0], w=r[1], h=r[2], fx="50%", t=esc(alt), a=esc(alt) or "Photograph",
+                                  c="", k="", wide=False))
+    return key
+
+def _attrs(tag):
+    return {m.group(1): _html.unescape(m.group(2)) for m in re.finditer(r'(\w+)="([^"]*)"', tag)}
+
+def render_body(text):
+    out = _md.markdown(text or "", extensions=["extra", "sane_lists"])
+    def fig_one(tag):
+        a = _attrs(tag)
+        key = register(a.get("src"), a.get("alt", ""))
+        if not key:
+            return ""
+        cap = esc(a.get("title") or "")
+        return f'<figure>{frame(key, ar="3 / 2")}' + (f'<figcaption>{cap}</figcaption>' if cap else "") + '</figure>'
+    # A photo on its own line (or anywhere else) becomes a full-width figure.
+    out = re.sub(r'<p>\s*(<img[^>]*>)\s*</p>|(<img[^>]*>)', lambda m: fig_one(m.group(1) or m.group(2)), out)
+    return out
+
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+          "September", "October", "November", "December"]
+POSTS = []
+_jdir = os.path.join(ROOT, "content", "journal")
+for _fn in sorted(os.listdir(_jdir)) if os.path.isdir(_jdir) else []:
+    if not _fn.endswith(".md"):
+        continue
+    with open(os.path.join(_jdir, _fn), encoding="utf-8") as _f:
+        _raw = _f.read()
+    _m = re.match(r'^---\s*\n(.*?)\n---\s*\n?(.*)$', _raw, re.S)
+    _fm, _body = (yaml.safe_load(_m.group(1)) or {}, _m.group(2)) if _m else ({}, _raw)
+    if _fm.get("draft"):
+        continue
+    _slug = re.sub(r'[^a-z0-9-]+', '-', os.path.splitext(_fn)[0].lower()).strip('-')
+    _title = str(_fm.get("title") or _slug.replace("-", " ").capitalize())
+    _d = _fm.get("date") or datetime.date(2026, 1, 1)
+    if isinstance(_d, str):
+        try: _d = datetime.date.fromisoformat(_d[:10])
+        except ValueError: _d = datetime.date(2026, 1, 1)
+    if isinstance(_d, datetime.datetime): _d = _d.date()
+    _words = len(re.findall(r"\w+", _body))
+    POSTS.append(dict(
+        slug=_slug, url=f"journal-{_slug}.html", date=_d,
+        date_show=f"{_d.day} {MONTHS[_d.month - 1]} {_d.year}",
+        t=esc(_title.replace("*", "")),
+        th=re.sub(r'\*(.+?)\*', r'<em>\1</em>', esc(_title)),
+        cat=esc(_fm.get("category") or "Journal"),
+        read=f"{max(1, round(_words / 200))} min read",
+        x=esc(_fm.get("excerpt") or ""),
+        author=esc(_fm.get("author") or "Sankesh Rawal"),
+        cover_path=_fm.get("cover"), cover_alt=_fm.get("cover_description") or _title.replace("*", ""),
+        body=_body))
+POSTS.sort(key=lambda p: p["date"], reverse=True)
+for _p in POSTS:
+    _p["k"] = register(_p["cover_path"], _p["cover_alt"]) or "shy"
 
 def post_card(p):
     return f'''
-        <a class="post-card" href="journal-post.html" data-cursor="Read" data-tilt>
+        <a class="post-card" href="{p["url"]}" data-cursor="Read" data-tilt>
           {frame(p["k"])}
           <div class="meta"><span class="cat">{p["cat"]}</span><span>{p["read"]}</span></div>
           <h3>{p["t"]}</h3>
@@ -701,10 +764,27 @@ write("about.html", about)
 # =====================================================================
 # JOURNAL
 # =====================================================================
-f0 = POSTS[0]
+journal_posts = ""
+if POSTS:
+    f0 = POSTS[0]
+    journal_posts = f'''
+      <a class="post-featured" href="{f0["url"]}" data-cursor="Read" data-tilt>
+        {frame(f0["k"], parallax=True)}
+        <div>
+          <div class="post-card"><div class="meta"><span class="cat">{f0["cat"]}</span><span>{f0["read"]}</span></div></div>
+          <h2 data-reveal="lines">{f0["th"]}</h2>
+          <p class="lead">{f0["x"]}</p>
+          <span class="link-line">Read the article</span>
+        </div>
+      </a>
+      <div class="posts" data-reveal="stagger">{"".join(post_card(p) for p in POSTS[1:])}
+      </div>'''
+else:
+    journal_posts = '<p class="lead">New stories are on their way.</p>'
+
 journal = head("Journal | Wedding stories & planning guides | Shutterbug Galleries",
                "Wedding stories, planning guides and notes from behind the camera by photographer Sankesh Rawal.",
-               "journal", og="shy", cls="page-journal") + header("journal.html") + f'''
+               "journal.html", og=(POSTS[0]["k"] if POSTS else "shy"), cls="page-journal") + header("journal.html") + f'''
 <main id="main">
   <section class="page-hero">
     <div class="wrap">
@@ -719,19 +799,7 @@ journal = head("Journal | Wedding stories & planning guides | Shutterbug Galleri
   </section>
 
   <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <p class="notice">Design preview: these are sample posts. In the build phase, posts will come from the CMS, so you can publish without touching code.</p>
-      <a class="post-featured" href="journal-post.html" data-cursor="Read" data-tilt>
-        {frame(f0["k"], parallax=True)}
-        <div>
-          <div class="post-card"><div class="meta"><span class="cat">{f0["cat"]}</span><span>{f0["read"]}</span></div></div>
-          <h2 data-reveal="lines">{f0["t"]}</h2>
-          <p class="lead">{f0["x"]}</p>
-          <span class="link-line">Read the article</span>
-        </div>
-      </a>
-      <div class="posts" data-reveal="stagger">{"".join(post_card(p) for p in POSTS[1:])}
-      </div>
+    <div class="wrap">{journal_posts}
     </div>
   </section>
 </main>
@@ -739,60 +807,57 @@ journal = head("Journal | Wedding stories & planning guides | Shutterbug Galleri
 write("journal.html", journal)
 
 # =====================================================================
-# JOURNAL POST (article template)
+# JOURNAL POSTS (one page each)
 # =====================================================================
-post = head("Planning your wedding day around the light | Shutterbug Galleries Journal",
-            "Why the best wedding portraits happen in the hour before sunset, and how to plan your timeline around it.",
-            "journal/planning-around-the-light", og="shy", cls="page-post") + header("journal.html") + f'''
+for _p in POSTS:
+    others = [q for q in POSTS if q is not _p][:3]
+    more = (f'''
+  <section class="section" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="feature-head"><div><p class="eyebrow">Keep reading</p><h2 id="more-h">More from <em>the journal</em></h2></div><a class="link-line" href="journal.html">All stories</a></div>
+      <div class="posts" data-reveal="stagger">{"".join(post_card(q) for q in others)}
+      </div>
+    </div>
+  </section>''' if others else "")
+    page = head(f'{_p["t"]} | Shutterbug Galleries Journal', _p["x"] or _p["t"],
+                _p["url"], og=_p["k"], cls="page-post") + header("journal.html") + f'''
 <main id="main">
   <article>
     <header class="article-hero">
       <div class="wrap">
-        <p class="eyebrow no-line" data-reveal="fade" data-intro>Guide</p>
-        <h1 data-reveal="lines" data-intro>Planning your wedding day <em>around the light</em></h1>
-        <div class="article-meta" data-reveal="fade" data-intro><span>By Sankesh Rawal</span><span>6 min read</span></div>
+        <p class="eyebrow no-line" data-reveal="fade" data-intro>{_p["cat"]}</p>
+        <h1 data-reveal="lines" data-intro>{_p["th"]}</h1>
+        <div class="article-meta" data-reveal="fade" data-intro><span>By {_p["author"]}</span><span>{_p["date_show"]}</span><span>{_p["read"]}</span></div>
       </div>
     </header>
 
-    <div class="wrap article-cover">{frame("shy", parallax=True, lazy=False, cls="unfold")}</div>
+    <div class="wrap article-cover">{frame(_p["k"], parallax=True, lazy=False, cls="unfold")}</div>
 
     <div class="wrap">
-      <p class="notice">Sample article to show the journal design. Edit or replace it with your own writing.</p>
       <div class="prose">
-        <p>Ask any photographer what makes a portrait feel magical and you’ll hear the same answer: light. Not more light, but the right light. Soft, warm and low, the kind that makes skin glow and turns an ordinary field into something cinematic.</p>
-        <p>The good news is that you don’t need to leave this to chance. With a little planning, you can build your wedding day so that the most important portraits happen when the light is at its best.</p>
-
-        <h2>The hour before sunset</h2>
-        <p>Photographers call it golden hour: roughly the last hour before the sun goes down. The light comes from a low angle, shadows soften, and everything takes on a warm tone. It’s the most flattering light of the day, and it’s when couple portraits look their most romantic.</p>
-        <blockquote>Plan twenty quiet minutes together at golden hour. It’s often the calmest part of the day, and the photographs show it.</blockquote>
-        <p>Check the sunset time for your date and venue a few weeks before the wedding, then work backwards. If sunset is at 6:15, aim to be ready for portraits by about 5:30.</p>
-
-        <figure>{frame("shore", ar="3 / 2")}<figcaption>Soft, low evening light by the sea.</figcaption></figure>
-
-        <h2>Midday: find the shade</h2>
-        <p>Harsh midday sun creates squinting and strong shadows under the eyes. If rituals or family photographs have to happen in the middle of the day, ask your venue about a shaded courtyard, a covered verandah or an indoor space with large windows.</p>
-
-        <h2>After dark: embrace it</h2>
-        <p>Evening ceremonies have their own beauty: fairy lights, stage lighting, petals catching the glow. Let your photographer know about the lighting plan early, and leave a few minutes free once the décor is lit for portraits before guests arrive.</p>
-
-        <figure>{frame("sparklers", ar="3 / 2")}<figcaption>Sparklers and a lifted veil after dark.</figcaption></figure>
-
-        <h2>A simple checklist</h2>
-        <p>Find your sunset time. Keep twenty minutes free before it. Ask about shaded spaces for midday. Share your timeline with your photographer a week before the wedding. That’s it: the light will do the rest.</p>
+{render_body(_p["body"])}
       </div>
     </div>
   </article>
-
-  <section class="section" aria-labelledby="more-h">
-    <div class="wrap">
-      <div class="feature-head"><div><p class="eyebrow">Keep reading</p><h2 id="more-h">More from <em>the journal</em></h2></div><a class="link-line" href="journal.html">All stories</a></div>
-      <div class="posts" data-reveal="stagger">{"".join(post_card(p) for p in POSTS[1:])}
-      </div>
-    </div>
-  </section>
+{more}
 </main>
 ''' + footer()
-write("journal-post.html", post)
+    write(_p["url"], page)
+
+# Remove pages of posts that were deleted or renamed in the editor.
+_keep = {q["url"] for q in POSTS} | {"journal.html", "journal-post.html"}
+for _fn in os.listdir(OUT):
+    if _fn.startswith("journal-") and _fn.endswith(".html") and _fn not in _keep:
+        os.remove(os.path.join(OUT, _fn)); print("removed old post page", _fn)
+
+# The old sample address keeps working: it now opens the newest post.
+if POSTS:
+    write("journal-post.html", f'''<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8"><title>Journal | Shutterbug Galleries</title>
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={POSTS[0]["url"]}">
+<link rel="canonical" href="{SITE}/{POSTS[0]["url"]}"></head>
+<body><p><a href="{POSTS[0]["url"]}">Read the journal</a></p></body></html>
+''')
 
 # =====================================================================
 # CONTACT
@@ -846,4 +911,4 @@ contact = head("Book your date | Contact Shutterbug Galleries",
 ''' + footer()
 write("contact.html", contact)
 
-print("Done: built", len(dict.keys(P)), "photos into 7 pages.")
+print("Done:", sum(len(v) for v in BY_CAT.values()), "portfolio photos,", len(POSTS), "journal posts.")

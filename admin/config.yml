@@ -105,6 +105,70 @@ collections:
         label: Pre-wedding
         file: content/portfolio/pre-wedding.json
 
+  - name: journal
+    label: Journal posts
+    label_singular: post
+    description: >-
+      Press “New post” to write one. The newest post (by date) is shown first on
+      the Journal page, and the three newest appear on the home page.
+    icon: edit_note
+    folder: content/journal
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} · {{date}}"
+    sortable_fields:
+      fields: [date, title]
+      default: { field: date, direction: descending }
+    fields:
+      - name: title
+        label: Title
+        widget: string
+        hint: Put *stars* around words to show them in italics, e.g. A haldi *full of colour*
+      - name: date
+        label: Date
+        widget: datetime
+        time_format: false
+        date_format: YYYY-MM-DD
+        format: YYYY-MM-DD
+        default: "{{now}}"
+      - name: category
+        label: Category
+        widget: string
+        hint: One or two words shown above the title, e.g. Guide, Haldi, Real wedding
+      - name: cover
+        label: Cover photo
+        widget: image
+        choose_url: false
+      - name: cover_description
+        label: Cover photo description
+        widget: string
+        required: false
+        hint: One sentence saying what is in the photo (for Google and screen readers).
+      - name: excerpt
+        label: Short summary
+        widget: text
+        hint: One or two sentences shown on the post cards.
+      - name: author
+        label: Author
+        widget: string
+        default: Sankesh Rawal
+      - name: draft
+        label: Hide this post (draft)
+        widget: boolean
+        default: false
+        required: false
+        hint: Turn on to keep working on a post without showing it on the website.
+      - name: body
+        label: Article
+        widget: markdown
+        hint: >-
+          Use the toolbar for headings, quotes and photos. A photo on its own line is shown
+          full width; its title becomes the caption under it.
+
   - name: kind-words
     label: Testimonials
     icon: format_quote
