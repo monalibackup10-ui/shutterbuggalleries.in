@@ -412,10 +412,12 @@
     if (ring) {
       var rcards = $$(".ring-card", ring);
       var rs = { rot: 0 };
+      var us = { off: 0, tgt: 0 };                       /* extra turn from the mouse / finger */
       var applyRing = function () {
-        ring.style.setProperty("--rot", rs.rot.toFixed(2) + "deg");
+        var r = rs.rot + us.off;
+        ring.style.setProperty("--rot", r.toFixed(2) + "deg");
         rcards.forEach(function (c, i) {
-          var a = (i * 30 + rs.rot) * Math.PI / 180;
+          var a = (i * 30 + r) * Math.PI / 180;
           var front = Math.cos(a);                       /* 1 = facing you, -1 = behind */
           c.style.opacity = (0.1 + 0.9 * Math.max(0, (front + 0.25) / 1.25)).toFixed(3);
           c.style.pointerEvents = front > 0.55 ? "auto" : "none";
@@ -430,6 +432,38 @@
       rm.add("(max-width: 900px)", function () {
         gsap.to(rs, { rot: -240, ease: "none", onUpdate: applyRing,
           scrollTrigger: { trigger: ".ring-sec", start: "top bottom", end: "bottom top", scrub: 1 } });
+      });
+      /* Roll the wheel with the cursor: moving the mouse across it turns it,
+         dragging or swiping spins it, and it glides to a stop. */
+      var scene = $(".ring-scene");
+      var lastX = null, lastT = 0, vel = 0, downX = null, dragged = false;
+      var finePtr = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      scene.addEventListener("pointermove", function (e) {
+        var now = performance.now();
+        if (lastX !== null) {
+          var dx = e.clientX - lastX;
+          var k = (e.pointerType === "mouse" && downX === null) ? 0.15 : 0.4;
+          if (e.pointerType === "mouse" || downX !== null) {
+            us.tgt += dx * k;
+            vel = dx * k / Math.max(8, now - lastT) * 16;
+          }
+          if (downX !== null && Math.abs(e.clientX - downX) > 6) dragged = true;
+        }
+        lastX = e.clientX; lastT = now;
+      });
+      scene.addEventListener("pointerdown", function (e) { downX = lastX = e.clientX; lastT = performance.now(); dragged = false; vel = 0; });
+      var release = function () {
+        if (downX !== null) us.tgt += vel * 14;           /* a little momentum after a swipe */
+        downX = null; if (!finePtr) lastX = null;
+      };
+      scene.addEventListener("pointerup", release);
+      scene.addEventListener("pointercancel", release);
+      scene.addEventListener("pointerleave", function () { release(); lastX = null; });
+      scene.addEventListener("click", function (e) { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+      scene.addEventListener("dragstart", function (e) { e.preventDefault(); });
+      gsap.ticker.add(function () {
+        var d = us.tgt - us.off;
+        if (Math.abs(d) > 0.01) { us.off += d * 0.09; applyRing(); }
       });
       gsap.from(".ring-scene", { opacity: 0, y: 120, scale: 0.9, duration: 1.6, ease: "expo.out", scrollTrigger: { trigger: ".ring-sec", start: "top 75%", once: true } });
       lineReveal($(".ring-head h2"), false);

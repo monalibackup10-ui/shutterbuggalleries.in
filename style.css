@@ -695,6 +695,9 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .ring-card .frame { --ar: 4 / 5; height: 100%; box-shadow: 0 35px 60px -28px rgba(0,0,0,.85); }
 .ring-label { position: absolute; left: -30%; right: -30%; top: calc(100% + 1rem); text-align: center; white-space: nowrap; font: italic 400 clamp(1rem, 1.4vw, 1.2rem)/1.1 var(--serif); color: var(--on-dark); }
 .ring-label small { display: block; font: 500 .62rem/1 var(--sans); font-style: normal; letter-spacing: .24em; color: var(--gold-on-dark); margin-bottom: .45rem; }
+.motion .ring-scene { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.motion .ring-scene:active { cursor: grabbing; }
+.ring-card img { -webkit-user-drag: none; }
 .ring-hint { text-align: center; margin: clamp(4.5rem, 7vw, 6rem) 0 0; font: 500 .66rem/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--on-dark-muted); }
 /* Without motion: a simple swipeable row instead of the 3D ring */
 html:not(.motion) .ring-scene { perspective: none; height: auto; overflow-x: auto; justify-content: flex-start; padding: 0 var(--gutter) 4rem; }
@@ -714,3 +717,5 @@ html:not(.motion) .ring-hint { display: none; }
 /* ---------- Portfolio extras ---------- */
 .gallery { perspective: 2000px; }
 .filters button { white-space: nowrap; }
+.ring-hint .hint-touch { display: none; }
+@media (hover: none), (pointer: coarse) { .ring-hint .hint-fine { display: none; } .ring-hint .hint-touch { display: inline; } }
