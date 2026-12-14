@@ -461,9 +461,23 @@
       scene.addEventListener("pointerleave", function () { release(); lastX = null; });
       scene.addEventListener("click", function (e) { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
       scene.addEventListener("dragstart", function (e) { e.preventDefault(); });
-      gsap.ticker.add(function () {
+      /* It also rolls on its own, slowly, while it is on screen.
+         It pauses while someone drags it and for a moment after. */
+      var ringOn = false, lastTouch = 0;
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (en) { ringOn = en[0].isIntersecting; }).observe($(".ring-sec"));
+      } else { ringOn = true; }
+      ["pointerdown", "pointerup"].forEach(function (t) { scene.addEventListener(t, function () { lastTouch = performance.now(); }); });
+      var AUTO = 6;                                       /* degrees per second: one full turn a minute */
+      gsap.ticker.add(function (time, dt) {
+        var moved = false;
+        if (ringOn && downX === null && performance.now() - lastTouch > 1500) {
+          var step = AUTO * Math.min(dt, 100) / 1000;
+          us.tgt -= step; us.off -= step; moved = true;
+        }
         var d = us.tgt - us.off;
-        if (Math.abs(d) > 0.01) { us.off += d * 0.09; applyRing(); }
+        if (Math.abs(d) > 0.01) { us.off += d * 0.09; moved = true; }
+        if (moved) applyRing();
       });
       gsap.from(".ring-scene", { opacity: 0, y: 120, scale: 0.9, duration: 1.6, ease: "expo.out", scrollTrigger: { trigger: ".ring-sec", start: "top 75%", once: true } });
       lineReveal($(".ring-head h2"), false);
