@@ -1,0 +1,58 @@
+{
+  "photos": [
+    {
+      "image": "photos/lehenga-detail.jpg",
+      "title": "Lehenga detail",
+      "description": "Close-up of the gold and silver embroidery on a red bridal lehenga beside palm leaves",
+      "focus": 70
+    },
+    {
+      "image": "photos/nath-and-kundan.jpg",
+      "title": "Nath and kundan",
+      "description": "Close-up of a bride's nose ring, kundan earrings and layered necklace",
+      "focus": 66
+    },
+    {
+      "image": "photos/tradition-in-black-and-white.jpg",
+      "title": "Tradition in black and white",
+      "description": "Black and white close-up of a bride's nose ring and kundan jewellery",
+      "focus": 66
+    },
+    {
+      "image": "photos/bride-in-the-mirror.jpg",
+      "title": "Bride in the mirror",
+      "description": "A bride in red adjusting her bangles, reflected in a mirror in a dark room",
+      "focus": 66
+    },
+    {
+      "image": "photos/lehenga-in-the-tree.jpg",
+      "title": "Lehenga in the tree",
+      "description": "A red bridal lehenga hanging from a tree branch in golden evening light",
+      "focus": 62
+    },
+    {
+      "image": "photos/carrying-the-lehenga.jpg",
+      "title": "Carrying the lehenga",
+      "description": "A man walking across a lawn with a red embroidered lehenga over his shoulder",
+      "focus": 42
+    },
+    {
+      "image": "photos/bride-with-a-smile.jpg",
+      "title": "Bride with a smile",
+      "description": "A smiling bride holding her red velvet lehenga on a hanger beside a studio light",
+      "focus": 33
+    },
+    {
+      "image": "photos/bride-and-her-girls.jpg",
+      "title": "Bride and her girls",
+      "description": "A bride in red hugged by four smiling girls in a softly lit room",
+      "focus": 44
+    },
+    {
+      "image": "photos/shy-in-the-garden.jpg",
+      "title": "Shy in the garden",
+      "description": "A bride in a red and green Paithani saree smiling shyly behind yellow flowers",
+      "focus": 48
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "photos": [
+    {
+      "image": "photos/the-jeep-crew.jpg",
+      "title": "The jeep crew",
+      "description": "The groom and his friends dancing on an open jeep during the baarat",
+      "focus": 52
+    },
+    {
+      "image": "photos/through-the-leaves.jpg",
+      "title": "Through the leaves",
+      "description": "The groom pointing to the sky as he rides in the baarat, seen through green leaves",
+      "focus": 48
+    },
+    {
+      "image": "photos/arms-wide-open.jpg",
+      "title": "Arms wide open",
+      "description": "The groom standing on a jeep with arms wide open as the baarat dances around him",
+      "focus": 58
+    },
+    {
+      "image": "photos/dancing-groom.jpg",
+      "title": "Dancing groom",
+      "description": "A groom in a white sherwani and sunglasses dancing with guests",
+      "focus": 50
+    },
+    {
+      "image": "photos/groom-and-friend.jpg",
+      "title": "Groom and friend",
+      "description": "The groom and a friend in sunglasses striking a dance pose together",
+      "focus": 62
+    },
+    {
+      "image": "photos/king-of-the-road.jpg",
+      "title": "King of the road",
+      "description": "The groom standing tall on a jeep with arms raised above the cheering crowd",
+      "focus": 46
+    }
+  ]
+}

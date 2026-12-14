@@ -16,6 +16,21 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
+  /* ---------- Testimonials take turns (only when there are several) ---------- */
+  (function () {
+    var tms = $$(".quote .tm");
+    if (tms.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var i = 0, box = tms[0].parentNode, paused = false;
+    box.addEventListener("mouseenter", function () { paused = true; });
+    box.addEventListener("mouseleave", function () { paused = false; });
+    setInterval(function () {
+      if (paused || document.hidden) return;
+      tms[i].classList.remove("is-on");
+      i = (i + 1) % tms.length;
+      tms[i].classList.add("is-on");
+    }, 9000);
+  })();
+
   var lenis = null;
 
   /* ---------------------------------------------------------

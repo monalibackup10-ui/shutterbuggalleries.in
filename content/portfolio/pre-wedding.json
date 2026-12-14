@@ -1,0 +1,82 @@
+{
+  "photos": [
+    {
+      "image": "photos/red-dress.jpg",
+      "title": "The red dress",
+      "description": "Silhouette of a couple on a rocky beach as her long red dress flies in the wind",
+      "focus": 62
+    },
+    {
+      "image": "photos/golden-grass.jpg",
+      "title": "Golden grass",
+      "description": "A laughing couple sitting close together in tall dry grass on a hillside",
+      "focus": 63
+    },
+    {
+      "image": "photos/shoreline-walk.jpg",
+      "title": "Walking the shoreline",
+      "description": "A couple in white holding hands as they walk through shallow sea water",
+      "focus": 45
+    },
+    {
+      "image": "photos/painted-together.jpg",
+      "title": "Painted together",
+      "description": "A smiling couple with paint on their faces pointing to the picture they painted together",
+      "focus": 55
+    },
+    {
+      "image": "photos/side-by-side.jpg",
+      "title": "Side by side",
+      "description": "A smiling couple in sunglasses and jackets sitting together on a motorcycle",
+      "focus": 52
+    },
+    {
+      "image": "photos/from-above.jpg",
+      "title": "From above",
+      "description": "Aerial view of a couple lying on sea rocks, her red dress spread across the stone",
+      "focus": 32
+    },
+    {
+      "image": "photos/blue-bridge.jpg",
+      "title": "The blue bridge",
+      "description": "A couple embracing on a blue steel footbridge surrounded by palm trees",
+      "focus": 70
+    },
+    {
+      "image": "photos/sunset-splash.jpg",
+      "title": "Sunset splash",
+      "description": "A couple splashing each other in the sea at sunset, seen in silhouette",
+      "focus": 58
+    },
+    {
+      "image": "photos/every-step.jpg",
+      "title": "Every step",
+      "description": "A couple's feet stepping across wet rocks beside a waterfall",
+      "focus": 50
+    },
+    {
+      "image": "photos/hilltop.jpg",
+      "title": "Hilltop",
+      "description": "A couple smiling at each other beside a motorcycle on a misty hilltop",
+      "focus": 62
+    },
+    {
+      "image": "photos/garden-walk.jpg",
+      "title": "Garden walk",
+      "description": "A couple holding hands as they walk past bougainvillea and a white heritage house",
+      "focus": 60
+    },
+    {
+      "image": "photos/the-ride-out.jpg",
+      "title": "The ride out",
+      "description": "A couple in sunglasses sitting on a rock beside a black motorcycle on a hilltop",
+      "focus": 35
+    },
+    {
+      "image": "photos/evening-light.jpg",
+      "title": "Evening light",
+      "description": "A couple in pale festive outfits on a grassy hill above the sea at sunset",
+      "focus": 38
+    }
+  ]
+}

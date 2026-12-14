@@ -1,0 +1,41 @@
+{
+  "photos": [
+    {
+      "image": "photos/groom-gets-the-haldi.jpg",
+      "title": "Groom gets the haldi",
+      "description": "A laughing groom covered in turmeric as family pull him into the haldi",
+      "focus": 50
+    },
+    {
+      "image": "photos/milk-and-turmeric.jpg",
+      "title": "Milk and turmeric",
+      "description": "Milk poured over a smiling bride covered in turmeric paste at her haldi",
+      "focus": 40
+    },
+    {
+      "image": "photos/hands-up-for-haldi.jpg",
+      "title": "Hands up for haldi",
+      "description": "Family in yellow raising their hands and cheering around the couple at the haldi",
+      "focus": 50
+    },
+    {
+      "image": "photos/a-touch-of-yellow.jpg",
+      "title": "A touch of yellow",
+      "description": "A friend gently applying haldi to the bride's face as guests take photos",
+      "focus": 45
+    },
+    {
+      "image": "photos/everyone-filming.jpg",
+      "title": "Everyone filming",
+      "description": "Guests in yellow outfits smiling and filming the haldi on their phones",
+      "focus": 52
+    },
+    {
+      "image": "photos/silence-speaks.jpg",
+      "title": "Silence speaks",
+      "description": "A couple in haldi yellow standing apart among trees, with a line of poetry above",
+      "focus": 55,
+      "keep_wide": true
+    }
+  ]
+}

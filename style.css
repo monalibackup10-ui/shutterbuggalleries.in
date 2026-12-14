@@ -720,3 +720,8 @@ html:not(.motion) .ring-hint { display: none; }
 .filters button { white-space: nowrap; }
 .ring-hint .hint-touch { display: none; }
 @media (hover: none), (pointer: coarse) { .ring-hint .hint-fine { display: none; } .ring-hint .hint-touch { display: inline; } }
+/* Testimonials: one at a time; with several, they take turns */
+.quote .tm { display: none; }
+.quote .tm.is-on { display: block; animation: tmIn .9s var(--ease) both; }
+@keyframes tmIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .quote .tm.is-on { animation: none; } }

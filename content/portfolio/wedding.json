@@ -1,0 +1,76 @@
+{
+  "photos": [
+    {
+      "image": "photos/the-pheras-smile.jpg",
+      "title": "The pheras smile",
+      "description": "A bride in red and gold smiling at her groom during the wedding rituals",
+      "focus": 56
+    },
+    {
+      "image": "photos/guest-in-shades.jpg",
+      "title": "Guest in shades",
+      "description": "A wedding guest in sunglasses and a wine lehenga dancing under hanging marigold strings",
+      "focus": 64
+    },
+    {
+      "image": "photos/petals-and-a-smile.jpg",
+      "title": "Petals and a smile",
+      "description": "A bride smiling shyly as rose petals are thrown over the couple",
+      "focus": 70
+    },
+    {
+      "image": "photos/shower-of-petals.jpg",
+      "title": "Shower of petals",
+      "description": "A groom embracing his bride in a shower of pink rose petals",
+      "focus": 52
+    },
+    {
+      "image": "photos/happily-ever-after.jpg",
+      "title": "Happily ever after",
+      "description": "A little girl in a veil and sunglasses holding a Happily Ever After Begins sign",
+      "focus": 45
+    },
+    {
+      "image": "photos/namaste-under-petals.jpg",
+      "title": "Namaste under petals",
+      "description": "A Maharashtrian bride and groom greeting guests with folded hands as red petals fall",
+      "focus": 40
+    },
+    {
+      "image": "photos/on-the-stage.jpg",
+      "title": "On the stage",
+      "description": "A smiling bride and groom in red and green standing before a floral wedding stage",
+      "focus": 50
+    },
+    {
+      "image": "photos/through-the-mist.jpg",
+      "title": "Through the mist",
+      "description": "A bride and groom standing in white mist in front of a lit wedding stage at night",
+      "focus": 64
+    },
+    {
+      "image": "photos/veil-and-sparklers.jpg",
+      "title": "Veil and sparklers",
+      "description": "A bride lifting her veil and smiling between tall fountains of sparklers at night",
+      "focus": 38
+    },
+    {
+      "image": "photos/petals-at-night.jpg",
+      "title": "Petals at night",
+      "description": "A bride and groom facing each other with folded hands as red petals fill the night sky",
+      "focus": 55
+    },
+    {
+      "image": "photos/the-royal-pair.jpg",
+      "title": "The royal pair",
+      "description": "A groom holding a sword beside his bride in a red lehenga under candle chandeliers",
+      "focus": 56
+    },
+    {
+      "image": "photos/vintage-car-arrival.jpg",
+      "title": "Vintage car arrival",
+      "description": "A bride and groom standing in a flower-decorated vintage car at night",
+      "focus": 60
+    }
+  ]
+}

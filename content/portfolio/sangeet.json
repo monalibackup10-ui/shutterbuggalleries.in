@@ -1,0 +1,46 @@
+{
+  "photos": [
+    {
+      "image": "photos/better-together-crew.jpg",
+      "title": "Better together",
+      "description": "A big group of friends cheering around the couple under a Better Together neon sign",
+      "focus": 46
+    },
+    {
+      "image": "photos/whispers-on-the-dancefloor.jpg",
+      "title": "Whispers on the dance floor",
+      "description": "The couple sharing a quiet laugh on the dance floor as family dance around them",
+      "focus": 52
+    },
+    {
+      "image": "photos/the-big-hug.jpg",
+      "title": "The big hug",
+      "description": "The couple hugging in the middle of the dance floor surrounded by clapping family and confetti",
+      "focus": 52
+    },
+    {
+      "image": "photos/close-and-glowing.jpg",
+      "title": "Close and glowing",
+      "description": "An engaged couple holding each other in front of a wall of warm bokeh lights",
+      "focus": 50
+    },
+    {
+      "image": "photos/evening-embrace.jpg",
+      "title": "Evening embrace",
+      "description": "A couple in navy sequins embracing in a softly lit hall",
+      "focus": 55
+    },
+    {
+      "image": "photos/the-twirl.jpg",
+      "title": "The twirl",
+      "description": "A bride twirling her sparkling lehenga beside her groom in a grand lobby",
+      "focus": 56
+    },
+    {
+      "image": "photos/better-together-couple.jpg",
+      "title": "Better together, the two of us",
+      "description": "An engaged couple smiling in front of a neon Better Together sign",
+      "focus": 50
+    }
+  ]
+}
