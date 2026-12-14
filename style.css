@@ -423,7 +423,7 @@ a:hover > .frame > img, .frame.zoom:hover > img { transform: scale(1.04); }
 
 /* ---------- Quote ---------- */
 .quote { text-align: center; }
-.quote blockquote { margin: 0 auto; max-width: 24ch; font: italic 300 clamp(2rem, 4.4vw, 3.9rem)/1.2 var(--serif); }
+.quote blockquote { margin: 0 auto; max-width: 38ch; font: italic 300 clamp(1.45rem, 2.5vw, 2.35rem)/1.4 var(--serif); }
 .quote .mark { font: 300 6rem/0.6 var(--serif); color: var(--gold); display: block; margin-bottom: 1.5rem; }
 .quote cite { display: block; margin-top: 2.5rem; font: 500 .72rem/1 var(--sans); font-style: normal; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
 
