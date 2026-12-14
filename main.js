@@ -258,13 +258,13 @@
   function runCurtain() {
     var tl = gsap.timeline();
     if (firstVisit) {
-      /* the signature logo "writes" itself from left to right */
-      tl.fromTo(".curtain-logo", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: "power2.inOut" })
-        .to(".curtain .bar i", { scaleX: 1, duration: 1.0, ease: "power2.inOut" }, "-=1.1")
+      tl.from(".curtain .mark .l1", { yPercent: 110, duration: 1.1, ease: "expo.out" })
+        .from(".curtain .mark .l2", { opacity: 0, y: 10, duration: 0.8, ease: "power2.out" }, "-=.6")
+        .to(".curtain .bar i", { scaleX: 1, duration: 1.0, ease: "power2.inOut" }, "-=.7")
         .to(curtain, { yPercent: -100, duration: 1.15, ease: "expo.inOut" }, "+=.1")
         .add(function () { intro.play(); }, "-=.55");
     } else {
-      gsap.set(".curtain-logo, .curtain .bar", { autoAlpha: 0 });
+      gsap.set(".curtain .mark, .curtain .bar", { autoAlpha: 0 });
       tl.to(curtain, { yPercent: -100, duration: 0.95, ease: "expo.inOut", delay: 0.05 })
         .add(function () { intro.play(); }, "-=.5");
     }
@@ -279,7 +279,7 @@
     if (a.pathname === location.pathname && a.hash) return;
     e.preventDefault();
     var href = a.href;
-    gsap.set(".curtain-logo, .curtain .bar", { autoAlpha: 0 });
+    gsap.set(".curtain .mark, .curtain .bar", { autoAlpha: 0 });
     gsap.fromTo(curtain, { yPercent: 100 }, { yPercent: 0, duration: 0.75, ease: "expo.inOut", onComplete: function () { location.href = href; } });
   });
   /* Back/forward cache: make sure the curtain is lifted */
@@ -488,10 +488,6 @@
     $$(".cta .bg").forEach(function (bg) {
       gsap.fromTo(bg, { yPercent: -7 }, { yPercent: 7, ease: "none", scrollTrigger: { trigger: bg.parentNode, start: "top bottom", end: "bottom top", scrub: true } });
     });
-
-    /* ---- Footer brand word slides in ---- */
-    var fl = $(".footer-logo");
-    if (fl) gsap.fromTo(fl, { opacity: 0, y: 40 }, { opacity: 0.9, y: 0, duration: 1.4, ease: "power3.out", scrollTrigger: { trigger: fl, start: "top 95%", once: true } });
 
     /* ---- Horizontal pinned gallery (desktop only) ---- */
     var mm = gsap.matchMedia();
