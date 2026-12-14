@@ -423,9 +423,11 @@ a:hover > .frame > img, .frame.zoom:hover > img { transform: scale(1.04); }
 
 /* ---------- Quote ---------- */
 .quote { text-align: center; }
-.quote blockquote { margin: 0 auto; max-width: 38ch; font: italic 300 clamp(1.45rem, 2.5vw, 2.35rem)/1.4 var(--serif); }
-.quote .mark { font: 300 6rem/0.6 var(--serif); color: var(--gold); display: block; margin-bottom: 1.5rem; }
-.quote cite { display: block; margin-top: 2.5rem; font: 500 .72rem/1 var(--sans); font-style: normal; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
+.section.quote { padding: clamp(3.5rem, 7vw, 6rem) 0; }
+.quote .wrap.narrow { max-width: 72rem; }
+.quote blockquote { margin: 0 auto; max-width: 56rem; font: italic 300 clamp(1.05rem, 1.35vw, 1.3rem)/1.65 var(--serif); }
+.quote .mark { font: 300 3.5rem/0.6 var(--serif); color: var(--gold); display: block; margin-bottom: 1rem; }
+.quote cite { display: block; margin-top: 1.5rem; font: 500 .68rem/1 var(--sans); font-style: normal; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
 
 /* ---------- Journal ---------- */
 .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 3rem); }
