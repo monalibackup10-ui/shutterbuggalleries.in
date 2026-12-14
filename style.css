@@ -583,7 +583,6 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .footer-col li { margin-bottom: .75rem; color: var(--on-dark-muted); }
 .footer-col a { color: var(--on-dark-muted); transition: color .3s; }
 .footer-col a:hover { color: var(--on-dark); }
-.footer-brand { font: italic 300 clamp(4rem, 17vw, 17rem)/.8 var(--serif); letter-spacing: -.04em; color: var(--charcoal-2); -webkit-text-stroke: 1px var(--line-dark); white-space: nowrap; overflow: hidden; padding-bottom: .26em; margin: 0 0 1rem; user-select: none; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 2rem; border-top: 1px solid var(--line-dark); color: var(--on-dark-muted); font-size: .82rem; letter-spacing: .06em; }
 .to-top { background: none; border: 0; cursor: pointer; color: var(--on-dark-muted); font: 500 .7rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; }
 .to-top:hover { color: var(--on-dark); }
