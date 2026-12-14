@@ -489,6 +489,10 @@
       gsap.fromTo(bg, { yPercent: -7 }, { yPercent: 7, ease: "none", scrollTrigger: { trigger: bg.parentNode, start: "top bottom", end: "bottom top", scrub: true } });
     });
 
+    /* ---- Footer brand word slides in ---- */
+    var fb = $(".footer-brand");
+    if (fb) gsap.from(fb, { xPercent: 8, ease: "none", scrollTrigger: { trigger: fb, start: "top bottom", end: "bottom 80%", scrub: true } });
+
     /* ---- Horizontal pinned gallery (desktop only) ---- */
     var mm = gsap.matchMedia();
     mm.add("(min-width: 901px)", function () {
