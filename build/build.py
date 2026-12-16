@@ -1,7 +1,7 @@
 """Builds the Shutterbug Galleries pages from the content/ folder.
 
 The owner edits photos, journal posts, testimonials and contact details at /admin
-(Sveltia CMS). Each save changes a file in content/, and a GitHub Action
+(admin/admin.js). Each save changes a file in content/, and a GitHub Action
 runs this script, which:
   1. prepares every photo: a 2000px and a 1000px JPEG next to the upload
   2. writes the HTML pages in the site root (one page per journal post)

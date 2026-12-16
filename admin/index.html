@@ -6,9 +6,16 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Website editor | Shutterbug Galleries</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="admin.css">
 </head>
 <body>
-<!-- Sveltia CMS (MIT licence, see sveltia/LICENSE.txt). Settings: config.yml -->
-<script src="sveltia/sveltia-cms.js"></script>
+<div id="app" aria-live="polite">
+  <p class="loading">Loading the editor…</p>
+</div>
+<noscript><p class="loading">Please turn on JavaScript to use the website editor.</p></noscript>
+<script src="admin.js"></script>
 </body>
 </html>
