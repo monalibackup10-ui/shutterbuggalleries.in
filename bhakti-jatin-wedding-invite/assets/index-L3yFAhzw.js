@@ -702,8 +702,12 @@
   <p class="thanks-fam">${U.couple.displayOrder.map(e=>q(U.family[e].familyName,W[`${e}Family`],`fam`)).join(`<span class="amp">&amp;</span>`)}</p>
   ${$.monogram?`<div class="thanks-mono"><img src="${v($.monogram)}" alt="${v(U.couple.monogram.first)} &amp; ${v(U.couple.monogram.second)} monogram" decoding="async" draggable="false"></div>`:``}
   <p class="thanks-meta">${v(G[0])} &amp; ${v(G[1])} · ${v(K)}</p>
-</footer>`;document.body.insertAdjacentHTML(`afterbegin`,x),document.getElementById(`app`).innerHTML=`
+</footer>`,gt=`
+<button class="music-btn" id="music-btn" type="button" aria-pressed="false" aria-label="Play music">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a2.5 2.5 0 1 1-2.5-2.5c.5 0 1 .1 1.5.4V5.6l11-2.1v12a2.5 2.5 0 1 1-2.5-2.5c.5 0 1 .1 1.5.4V7.7l-9 1.7v9.1z" fill="currentColor"/><path class="mb-slash" d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+</button>`;document.body.insertAdjacentHTML(`afterbegin`,x),document.getElementById(`app`).innerHTML=`
   ${tt}
   <canvas class="petals" id="petals" aria-hidden="true"></canvas>
   <main id="main">${ot}${st}${lt}${ut}${dt}${ft}${pt}${mt}</main>
-  ${ht}`,Fe({music:Xe(U.music)}),Le(),Re(),document.querySelectorAll(`[data-carousel]`).forEach(e=>ze(e)),Be({onReveal:()=>Ge(U)}),Ye(U.wishes);
+  ${ht}
+  ${gt}`,Fe({music:Xe(U.music)}),Le(),Re(),document.querySelectorAll(`[data-carousel]`).forEach(e=>ze(e)),Be({onReveal:()=>Ge(U)}),Ye(U.wishes);
